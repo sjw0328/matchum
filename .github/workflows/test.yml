@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04   # ubuntu-latest에는 파이썬 3.9가 없음
     strategy:
       fail-fast: false
       matrix:
