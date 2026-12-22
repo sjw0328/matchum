@@ -1,6 +1,10 @@
+import json
+import unicodedata
+
 import pytest
 
-from matchum import DEFAULT_RULES, Checker, Level, WordRule, check, spell_checker
+from matchum import (DEFAULT_RULES, Category, Checker, Level, RegexRule, WordRule, check, fix,
+                     main, spell_checker)
 
 # (입력, 기대 교정문) — 규칙을 추가하면 여기에 케이스부터 추가할 것
 CASES = [
@@ -9,7 +13,7 @@ CASES = [
     ("안되요", "안돼요"),
     ("그렇게 하면 안되서 그래", "그렇게 하면 안돼서 그래"),
     ("내일 뵈요", "내일 봬요"),
-    ("이건 않되", "이건 안 되"),
+    ("이건 않되", "이건 안 돼"),
     ("되야 한다", "돼야 한다"),
     ("둘이 사겼대", "둘이 사귀었대"),
     ("마음이 바꼈어", "마음이 바뀌었어"),
@@ -159,6 +163,70 @@ CASES = [
     ("어릴 때 부터", "어릴 때부터"),
     ("학교로 부터 연락이 왔다", "학교로부터 연락이 왔다"),
     ("그런거 몰라", "그런 거 몰라"),
+    # 0.3.0 — 어미
+    ("사귄 지 오래된 학생이였다", "사귄 지 오래된 학생이었다"),
+    ("너무 감동이예요", "너무 감동이에요"),
+    ("좋은 영화에요", "좋은 영화예요"),
+    ("고칠려고 했다", "고치려고 했다"),
+    ("보여줄려고 했다", "보여주려고 했다"),
+    ("하므로써 얻는다", "함으로써 얻는다"),
+    ("사용함으로서 줄인다", "사용함으로써 줄인다"),
+    ("학생으로써 할 일", "학생으로서 할 일"),
+    ("누구던지 오세요", "누구든지 오세요"),
+    ("이게 더 낳다", "이게 더 낫다"),
+    ("감기가 다 낳으면 보자", "감기가 다 나으면 보자"),
+    ("병이 낳지 않는다", "병이 낫지 않는다"),
+    ("그러면 안 되.", "그러면 안 돼."),
+    ("말도 않되는 일", "말도 안 되는 일"),
+    ("빨리 됐으면 돼겠다", "빨리 됐으면 되겠다"),
+    ("감사함니다", "감사합니다"),
+    ("이혼률이 늘었다", "이혼율이 늘었다"),
+    ("길을 가르켜 주세요", "길을 가르쳐 주세요"),
+    ("책를 읽었다", "책을 읽었다"),
+    ("하지 않했다", "하지 않았다"),
+    ("대박이였다", "대박이었다"),
+    ("형보다 낳은 아우", "형보다 나은 아우"),
+    ("공원를 걸었다", "공원을 걸었다"),
+    ("서울으로 간다", "서울로 간다"),
+    # 0.3.0 — 과거형 받침
+    ("영화 잘 봣어요", "영화 잘 봤어요"),
+    ("밥을 먹엇다", "밥을 먹었다"),
+    ("정말 좋앗는데", "정말 좋았는데"),
+    ("생각햇다", "생각했다"),
+    ("모르겟어요", "모르겠어요"),
+    ("할 수 잇다", "할 수 있다"),
+    ("재밋게 봤다", "재밌게 봤다"),
+    # 0.3.0 — 띄어쓰기
+    ("해야한다", "해야 한다"),
+    ("알게되었다", "알게 되었다"),
+    ("하는것이 좋다", "하는 것이 좋다"),
+    ("모든것을 줬다", "모든 것을 줬다"),
+    ("두번째 사람", "두 번째 사람"),
+    ("더이상 없다", "더 이상 없다"),
+    ("또다른 문제", "또 다른 문제"),
+    ("3년동안 살았다", "3년 동안 살았다"),
+    ("보는동안 즐거웠다", "보는 동안 즐거웠다"),
+    ("하기위해 왔다", "하기 위해 왔다"),
+    ("안먹었다", "안 먹었다"),
+    ("못봤어요", "못 봤어요"),
+    ("학생 입니다", "학생입니다"),
+    ("서울 에서 왔다", "서울에서 왔다"),
+    ("볼게 없다", "볼 게 없다"),
+    ("그러면 하면안된다", "그러면 하면 안 된다"),
+    ("재미뿐만아니라", "재미뿐만 아니라"),
+    ("그저 바라볼뿐이다", "그저 바라볼 뿐이다"),
+    ("끊임 없이 노력했다", "끊임없이 노력했다"),
+    ("놓칠수 없는 기회", "놓칠 수 없는 기회"),
+    ("이용하실수있습니다", "이용하실 수 있습니다"),
+    ("다음주에 만나", "다음 주에 만나"),
+    # 0.3.0 — 어휘
+    ("도둑을 쫒아갔다", "도둑을 쫓아갔다"),
+    ("쓰래기를 버렸다", "쓰레기를 버렸다"),
+    ("쌩뚱맞은 소리", "생뚱맞은 소리"),
+    ("잘 만듬", "잘 만듦"),
+    ("삼가하여 주십시오", "삼가 주십시오"),
+    ("흡연을 삼가합시다", "흡연을 삼갑시다"),
+    ("어제밤에 왔다", "어젯밤에 왔다"),
     # 복합 문장
     ("내가 먼저 연락할께라고 했다", "내가 먼저 연락할게라고 했다"),
     ("몇일 전에 설겆이를 하다가 혼났는데, 솔직이 내 잘못은 아니였다.",
@@ -255,7 +323,207 @@ CLEAN = [
     "친구요",
     "사람이 되려고 한다",
     "포탈하다",
+    # 0.3.0 — 0.2.0이 잘못 고치던 정상 문장 (뉴스·위키·후기 말뭉치에서 확인)
+    "여러분들께 감사드립니다",
+    "고객분들께 드리는 말씀",
+    "18일께 비가 온다",
+    "이르면 다음 달 말께 발표한다",
+    "가을께 결론이 난다",
+    "다양한 유통채널을 운영한다",
+    "소통채널을 만들었다",
+    "방역활동을 벌였다",
+    "지역활동에 참여한다",
+    "잊지는 않되 용서한다",
+    "묻지마 투자는 위험하다",
+    "나카지마 씨가 왔다",
+    "실수도 책임이 따른다",
+    "실수 없이 끝냈다",
+    "철수 있어요?",
+    "제작년도를 확인했다",
+    "특별이익이 늘었다",
+    "역사가 요세푸스",
+    "고객적 관점",
+    "사건내용을 확인했다",
+    "그림을 그리고 나서 쉬었다",
+    "달리는 피렐리가 없어졌다",
+    "일리가 있는 말이다",
+    "복지깔때기 현상",
+    "혼꾸멍나다",
+    "꼽슬꼽슬한 털",
+    "파토스적인 면",
+    "상처가 낳은 비극",
+    "몇 일본 내 인사",
+    # 0.3.0 — 새 규칙이 건드리면 안 되는 문장
+    "고양이예요",
+    "호랑이였다",
+    "어린이여서 좋다",
+    "개구쟁이예요",
+    "아이였다",
+    "2위가 그 뒤를 이었다",
+    "도쿠가와는 에도 막부를 열었다",
+    "급한 불을 꺼 가고 있다",
+    "국가안보고서를 냈다",
+    "안나와 결혼했다",
+    "점장이 직접 왔다",
+    "정답을 맞춰 보다",
+    "아이를 더 낳다",
+    "군함으로서 취역했다",
+    "분함과 억울함",
+    "무엇을 먹을까",
+    "햇고구마를 샀다",
+    "옷을 빼앗아 갔다",
+    "그것은 무엇입니까",
+    "스님이 오셨다",
+    "황금돼지는 복이다",
+    "돼지도 먹는다",
+    "지겟다리를 고쳤다",
+    "무국적 음식",
+    "그걸 이제야 모르는걸!",
+    "먹어보다",
+    "할만하다",
+    "비가 올듯하다",
+    "까지 말고",
+    "휴게된 공간",
+    "세명대학교",
+    "전자레인지말고 다른 것",
+    "종가집 김치",
+    "이웃 나라 문제",
+    "아름다운 노을을 봤다",
 ]
+
+
+@pytest.mark.parametrize("src", [e for _, e in CASES])
+def test_corrected_text_is_stable(src):
+    """교정된 문장을 다시 검사했을 때 또 바뀌면 안 된다."""
+    assert check(src).checked == src
+
+
+@pytest.mark.parametrize("src,expected", CASES)
+def test_fix_agrees_with_check(src, expected):
+    assert fix(src) == expected
+
+
+def test_fix_resolves_stacked_errors():
+    assert fix("영화잘봣는데 할수밖에없었어요") == "영화잘봤는데 할 수밖에 없었어요"
+
+
+@pytest.mark.parametrize("src", [s for s, _ in CASES] + CLEAN)
+def test_hints_do_not_change_results(src):
+    """hint는 속도용이다. 있으나 없으나 결과가 같아야 한다."""
+    for rule in DEFAULT_RULES:
+        if type(rule) is RegexRule and rule.hint and not any(h in src for h in rule.hint):
+            assert not list(rule.find(src)), rule.id
+
+
+def test_skips_urls_and_hashtags():
+    text = "https://ex.com/몇일 은 넘기고 #보고싶다 a.b+할께요@ex.com `몇일`"
+    assert check("주소는 https://ex.com/a 이고 #보고싶다 `몇일`").ok
+    assert not check("주소는 https://ex.com/a 이고 #보고싶다 `몇일`").corrections
+    assert Checker(skip=None).check("#보고싶다").corrections
+    assert isinstance(check(text).checked, str)
+
+
+def test_decomposed_text():
+    src = unicodedata.normalize("NFD", "이건 몇일 걸려요")
+    r = check(src)
+    assert unicodedata.normalize("NFC", r.checked) == "이건 며칠 걸려요"
+    c = r.corrections[0]
+    assert src[c.start:c.end] == c.original
+    assert unicodedata.normalize("NFC", c.original) == "몇일"
+
+
+def test_user_words_protect():
+    assert check("쫒아전자 제품").checked == "쫓아전자 제품"
+    assert Checker(words=["쫒아전자"]).check("쫒아전자 제품").ok
+
+
+def test_disable_group():
+    assert check("메세지").corrections
+    assert Checker(disabled=["loan"]).check("메세지").ok
+
+
+def test_rule_changes_after_first_check_take_effect():
+    c = Checker()
+    assert c.check("어케 해").ok
+    c.add_rule(WordRule("my.001", "어케", "어떻게"))
+    assert c.check("어케 해").checked == "어떻게 해"
+    c.disabled.add("my.001")
+    assert c.check("어케 해").ok
+
+
+def test_multiline_positions():
+    text = "첫 줄은 정상\r\n몇일 뒤에\n할수있다"
+    r = check(text)
+    assert r.checked == "첫 줄은 정상\r\n며칠 뒤에\n할 수 있다"
+    assert all(text[c.start:c.end] == c.original for c in r.corrections)
+
+
+def test_error_wins_over_overlapping_warning():
+    c = Checker(rules=[WordRule("w.1", "가나", "x", level=Level.WARNING), WordRule("e.1", "나다", "y")])
+    assert [k.rule_id for k in c.find("가나다")] == ["e.1"]
+
+
+def test_empty_and_non_korean():
+    for t in ("", " ", "\n\n", "plain english text", "1234", "ㅋㅋㅋ ㅠㅠ", "日本語"):
+        assert check(t).ok and check(t).checked == t
+
+
+def test_hanspell_words_status():
+    words = spell_checker.check("몇일 뒤에 할수있다").words
+    assert list(words) == ["며칠", "뒤에", "할", "수", "있다"]
+    assert words["며칠"] == 1 and words["뒤에"] == 0 and words["할"] == 2
+
+
+# --- 명령줄 ---------------------------------------------------------------
+
+def test_cli_text(capsys):
+    assert main(["몇일 뒤"]) == 1
+    assert capsys.readouterr().out == "며칠 뒤\n"
+    assert main(["정상 문장"]) == 0
+
+
+def test_cli_fix_keeps_newlines(tmp_path, capsys):
+    f = tmp_path / "a.txt"
+    f.write_bytes("몇일 뒤\r\n할수밖에없다\r\n".encode())
+    assert main(["--fix", "-f", str(f)]) == 1
+    assert f.read_bytes().decode() == "며칠 뒤\r\n할 수밖에 없다\r\n"
+    assert main(["--fix", "-f", str(f)]) == 0
+
+
+def test_cli_json_multiple_files(tmp_path, capsys):
+    a, b = tmp_path / "a.txt", tmp_path / "b.txt"
+    a.write_text("몇일", encoding="utf-8")
+    b.write_text("정상", encoding="utf-8")
+    assert main(["--json", "-f", str(a), str(b)]) == 1
+    out = json.loads(capsys.readouterr().out)
+    assert [x["errors"] for x in out] == [1, 0] and out[0]["file"] == str(a)
+
+
+def test_cli_github_and_diff(tmp_path, capsys):
+    f = tmp_path / "a.md"
+    f.write_text("정상\n이건 몇일", encoding="utf-8")
+    main(["--github", "-f", str(f)])
+    assert "line=2,col=4" in capsys.readouterr().out
+    main(["--diff", "-f", str(f)])
+    out = capsys.readouterr().out
+    assert "-이건 몇일" in out and "+이건 며칠" in out
+
+
+def test_cli_options(tmp_path, capsys):
+    w = tmp_path / "w.txt"
+    w.write_text("몇일전자  # 상호\n", encoding="utf-8")
+    assert main(["--words", str(w), "몇일전자"]) == 0
+    assert main(["--no-spacing", "할수있다"]) == 0
+    assert main(["--errors-only", "메세지"]) == 0
+    assert main(["--ignore", "몇일", "몇일"]) == 0
+    assert main(["-f", str(tmp_path / "없음.txt")]) == 2
+    with pytest.raises(SystemExit):
+        main(["--fix", "몇일"])
+
+
+def test_categories():
+    assert Checker(categories=[Category.SPELLING]).check("할수있다").ok
+
 
 def test_message_josa():
     from matchum import Checker
