@@ -1,0 +1,6 @@
+- id: matchum
+  name: matchum (한국어 맞춤법)
+  description: 오프라인 한국어 맞춤법 검사
+  entry: matchum --errors-only -f
+  language: python
+  types_or: [markdown, plain-text, rst]
