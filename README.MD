@@ -16,11 +16,13 @@
 > 검출 누락과 잘못된 교정이 있을 수 있으므로, 결과는 참고용으로만 사용하고 최종 판단은 사용자가 직접 하시기 바랍니다.
 > 버전이 올라가면서 API와 규칙이 예고 없이 바뀔 수 있습니다.
 
-## matchum을 사용하는 프로젝트
+## 사용 프로젝트 (Used by)
 
-- [hwisu/shift-space](https://github.com/hwisu/shift-space): 한글과 영어가 섞인 글을 오프라인으로 검사하는 파이썬 라이브러리·명령줄 도구
+| 프로젝트 | 소개 | matchum 활용 |
+|:---|:---|:---|
+| [**shift&#8209;space**](https://github.com/hwisu/shift-space)<br><sub>hwisu</sub> | 한글·영어 혼용 문서를 오프라인으로 검사하는 파이썬 라이브러리 및 명령줄 도구 | 한국어 검사 엔진<br>사용자 규칙 확장<br>받침 판별 |
 
-matchum을 쓰는 공개 저장소가 있다면 [이슈](https://github.com/sjw0328/matchum/issues)로 알려 주세요.
+<sub>공개 저장소에서 사용이 확인된 프로젝트이며, 제휴나 보증을 뜻하지 않습니다. 등재·삭제 요청: [이슈](https://github.com/sjw0328/matchum/issues)</sub>
 
 ## 설치
 
