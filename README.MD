@@ -20,9 +20,9 @@
 
 | 프로젝트 | 소개 | matchum 활용 |
 |:---|:---|:---|
-| [**hwisu/shift-space**](https://github.com/hwisu/shift-space) | 한글·영어 혼용 문서를 오프라인으로 검사하는 파이썬 라이브러리 및 명령줄 도구 | 한국어 검사 엔진, 사용자 규칙 확장, 받침 판별 |
+| [**shift&#8209;space**](https://github.com/hwisu/shift-space)<br><sub>hwisu</sub> | 한글·영어 혼용 문서를 오프라인으로 검사하는 파이썬 라이브러리 및 명령줄 도구 | 한국어 검사 엔진<br>사용자 규칙 확장<br>받침 판별 |
 
-<sub>공개 저장소에서 matchum 사용이 확인된 프로젝트입니다. 제휴나 보증을 뜻하지 않습니다. 등재 및 삭제 요청은 [이슈](https://github.com/sjw0328/matchum/issues)로 접수합니다.</sub>
+<sub>공개 저장소에서 사용이 확인된 프로젝트이며, 제휴나 보증을 뜻하지 않습니다. 등재·삭제 요청: [이슈](https://github.com/sjw0328/matchum/issues)</sub>
 
 ## 설치
 
