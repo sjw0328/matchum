@@ -18,9 +18,22 @@
 
 ## 사용 프로젝트 (Used by)
 
-| 프로젝트 | 소개 | 활용 기능 |
-|:---|:---|:---|
-| [**shift&#8209;space**](https://github.com/hwisu/shift-space)<br><sub>hwisu</sub> | 한글·영어 혼용 문서 검사 도구<br>(파이썬 라이브러리·명령줄) | 한국어 검사 엔진<br>사용자 규칙 확장<br>받침 판별 |
+<table>
+  <thead>
+    <tr>
+      <th width="220" align="left">프로젝트</th>
+      <th width="440" align="left">소개</th>
+      <th width="340" align="left">활용 기능</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="https://github.com/hwisu/shift-space"><b>shift&#8209;space</b></a><br><sub>hwisu</sub></td>
+      <td>한글·영어 혼용 문서 검사 도구<br>(파이썬 라이브러리·명령줄)</td>
+      <td>한국어 검사 엔진<br>사용자 규칙 확장<br>받침 판별</td>
+    </tr>
+  </tbody>
+</table>
 
 <sub>공개 저장소에서 사용이 확인된 프로젝트이며, 제휴나 보증을 뜻하지 않습니다. 등재·삭제 요청: [이슈](https://github.com/sjw0328/matchum/issues)</sub>
 
