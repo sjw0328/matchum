@@ -1,10 +1,30 @@
-# matchum (맞춤)
+<img src="https://raw.githubusercontent.com/sjw0328/matchum/main/docs/banner.svg" width="100%" alt="matchum. Offline Korean spell checker for Python.">
 
-[![PyPI](https://img.shields.io/pypi/v/matchum)](https://pypi.org/project/matchum/) [![OpenSSF Baseline](https://www.bestpractices.dev/projects/15483/baseline)](https://www.bestpractices.dev/en/projects/15483/baseline-1) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23531936.svg)](https://doi.org/10.5281/zenodo.23531936)
+<div align="center">
 
-로컬에서 동작하는 규칙 기반 한국어 맞춤법 검사 파이썬 라이브러리입니다.
+**로컬에서 동작하는 규칙 기반 한국어 맞춤법 검사 파이썬 라이브러리입니다.**
 
-> **English:** matchum is a rule-based, offline Korean spell checker for Python. It is designed to run locally using only the standard library, and includes a compatibility layer for code written against `py-hanspell`. Early (0.x) version; results are for reference only.
+matchum is a rule-based, offline Korean spell checker for Python. It is designed to run locally using only the standard library, and includes a compatibility layer for code written against `py-hanspell`. Early (0.x) version; results are for reference only.
+
+만든 사람 [Juwon Seo (서주원)](https://github.com/sjw0328) · [변경 이력](https://github.com/sjw0328/matchum#변경-이력)
+
+[![PyPI](https://img.shields.io/pypi/v/matchum?style=flat-square&color=111111)](https://pypi.org/project/matchum/)
+[![Python](https://img.shields.io/pypi/pyversions/matchum?style=flat-square&color=111111)](https://pypi.org/project/matchum/)
+[![Downloads](https://static.pepy.tech/personalized-badge/matchum?period=total&units=INTERNATIONAL_SYSTEM&left_color=GREY&right_color=BLACK&left_text=downloads)](https://pepy.tech/projects/matchum)
+[![License: MIT](https://img.shields.io/badge/License-MIT-111111?style=flat-square)](https://github.com/sjw0328/matchum/blob/main/LICENSE)
+[![OpenSSF Baseline](https://www.bestpractices.dev/projects/15483/baseline)](https://www.bestpractices.dev/en/projects/15483/baseline-1)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23531936-111111?style=flat-square)](https://doi.org/10.5281/zenodo.23531936)
+
+</div>
+
+<table>
+<tr>
+<td width="250" align="center"><h3>약 1,200개</h3>규칙</td>
+<td width="250" align="center"><h3>0개</h3>의존성</td>
+<td width="250" align="center"><h3>오프라인</h3>로컬에서 동작</td>
+<td width="250" align="center"><h3>3.9+</h3>파이썬</td>
+</tr>
+</table>
 
 - 외부 서비스에 접속하지 않는 방식으로 설계되었습니다.
 - 파이썬 표준 라이브러리만 사용합니다.
@@ -71,22 +91,37 @@ fix("안됬어요. 할수밖에없었어요.")   # '안됐어요. 할 수밖에 
 
 `Result`의 주요 속성은 다음과 같습니다.
 
-| 속성 | 내용 |
-|---|---|
-| `original` | 원문 |
-| `checked` | 교정문 (`ERROR` 수준만 반영, 아래 참고) |
-| `corrections` | `Correction` 목록 (원문 위치, 원래 표기, 제안, 규칙 ID, 메시지, 수준, 분류) |
-| `errors` | 검출 건수 |
-| `as_dict()` | 위 내용을 dict로 반환 |
+<table>
+<tr>
+<th width="300" align="left">속성</th>
+<th width="700" align="left">내용</th>
+</tr>
+<tr><td><code>original</code></td><td>원문</td></tr>
+<tr><td><code>checked</code></td><td>교정문 (<code>ERROR</code> 수준만 반영, 아래 참고)</td></tr>
+<tr><td><code>corrections</code></td><td><code>Correction</code> 목록 (원문 위치, 원래 표기, 제안, 규칙 ID, 메시지, 수준, 분류)</td></tr>
+<tr><td><code>errors</code></td><td>검출 건수</td></tr>
+<tr><td><code>as_dict()</code></td><td>위 내용을 dict로 반환</td></tr>
+</table>
 
-### 교정 수준
+<details>
+<summary><b>교정 수준</b></summary>
+<br>
 
-| 수준 | 의미 | `checked` 반영 |
-|---|---|---|
-| `ERROR` | 문맥과 관계없이 틀린 표기로 등록된 규칙 | 반영 |
-| `WARNING` | 문맥에 따라 맞을 수도 있는 표기 (외래어, 이중 피동 등) | `check(text, apply_warnings=True)`일 때만 반영 |
+<table>
+<tr>
+<th width="250" align="left">수준</th>
+<th width="500" align="left">의미</th>
+<th width="250" align="left"><code>checked</code> 반영</th>
+</tr>
+<tr><td><code>ERROR</code></td><td>문맥과 관계없이 틀린 표기로 등록된 규칙</td><td>반영</td></tr>
+<tr><td><code>WARNING</code></td><td>문맥에 따라 맞을 수도 있는 표기 (외래어, 이중 피동 등)</td><td><code>check(text, apply_warnings=True)</code>일 때만 반영</td></tr>
+</table>
 
-### 사용자 설정
+</details>
+
+<details>
+<summary><b>사용자 설정</b></summary>
+<br>
 
 ```python
 from matchum import Checker, Category, WordRule
@@ -103,7 +138,11 @@ checker.check("어케 됬어").checked   # '어떻게 됬어'
 
 주소(URL)·메일·해시태그·멘션·백틱 코드는 기본적으로 검사하지 않습니다. `Checker(skip=None)`이면 모두 검사합니다.
 
-### py-hanspell 호환 계층
+</details>
+
+<details>
+<summary><b>py-hanspell 호환 계층</b></summary>
+<br>
 
 ```python
 # from hanspell import spell_checker
@@ -116,6 +155,8 @@ result.as_dict()
 
 반환 형식을 비슷하게 맞춘 것이며, 검사 결과는 원래 라이브러리와 다를 수 있습니다.
 `words` 항목의 어절별 상태는 근사값입니다.
+
+</details>
 
 ### 명령줄
 
@@ -134,7 +175,9 @@ matchum -f 원고.txt --no-spacing --disable loan --ignore 됬 --words 단어.tx
 
 검출이 있으면 종료 코드 1, 없으면 0, 파일을 읽거나 쓰지 못하면 2를 반환합니다.
 
-### pre-commit
+<details>
+<summary><b>pre-commit</b></summary>
+<br>
 
 ```yaml
 repos:
@@ -144,26 +187,36 @@ repos:
       - id: matchum
 ```
 
-### GitHub Actions
+</details>
+
+<details>
+<summary><b>GitHub Actions</b></summary>
+<br>
 
 ```yaml
 - run: pip install matchum
 - run: matchum --github --errors-only -f README.md
 ```
 
+</details>
+
 ## 규칙 구성 (0.3.0 기준, 규칙 약 1200개)
 
-| 분류 | 예시 |
-|---|---|
-| 되/돼·활용형 | 됬→됐, 치뤘다→치렀다, 담궜다→담갔다, 서슴치→서슴지 |
-| 부사 | 곰곰히→곰곰이, 깊숙히→깊숙이, 여지껏→여태껏 |
-| 명사·성어 | 윗층→위층, 눈꼽→눈곱, 순대국→순댓국, 실업율→실업률 |
-| 어미 | 할께→할게, 하던지 말던지→하든지 말든지, 책이예요→책이에요 |
-| 과거형 받침 | 봣다→봤다, 먹엇다→먹었다, 모르겟다→모르겠다 |
-| 조사·자격 | 책를→책을, 서울으로→서울로, 학생으로써→학생으로서, 하므로써→함으로써 |
-| 띄어쓰기 | 할수있다→할 수 있다, 너때문에→너 때문에, 하지않다→하지 않다, 두번째→두 번째, 해야한다→해야 한다 |
-| 외래어 (WARNING) | 메세지→메시지, 컨텐츠→콘텐츠 |
-| 문맥 의존 (WARNING) | 바램, 일부로, 잊혀지다, 뒤쳐지다 |
+<table>
+<tr>
+<th width="300" align="left">분류</th>
+<th width="700" align="left">예시</th>
+</tr>
+<tr><td>되/돼·활용형</td><td>됬→됐, 치뤘다→치렀다, 담궜다→담갔다, 서슴치→서슴지</td></tr>
+<tr><td>부사</td><td>곰곰히→곰곰이, 깊숙히→깊숙이, 여지껏→여태껏</td></tr>
+<tr><td>명사·성어</td><td>윗층→위층, 눈꼽→눈곱, 순대국→순댓국, 실업율→실업률</td></tr>
+<tr><td>어미</td><td>할께→할게, 하던지 말던지→하든지 말든지, 책이예요→책이에요</td></tr>
+<tr><td>과거형 받침</td><td>봣다→봤다, 먹엇다→먹었다, 모르겟다→모르겠다</td></tr>
+<tr><td>조사·자격</td><td>책를→책을, 서울으로→서울로, 학생으로써→학생으로서, 하므로써→함으로써</td></tr>
+<tr><td>띄어쓰기</td><td>할수있다→할 수 있다, 너때문에→너 때문에, 하지않다→하지 않다, 두번째→두 번째, 해야한다→해야 한다</td></tr>
+<tr><td>외래어 (WARNING)</td><td>메세지→메시지, 컨텐츠→콘텐츠</td></tr>
+<tr><td>문맥 의존 (WARNING)</td><td>바램, 일부로, 잊혀지다, 뒤쳐지다</td></tr>
+</table>
 
 한글 맞춤법에서 붙여 쓰는 것도 허용하는 보조 용언(`먹어보다`, `할만하다` 등)은 오류로 보지 않습니다.
 전체 목록은 `matchum.py`의 규칙 표에서 확인할 수 있습니다.
@@ -185,7 +238,9 @@ repos:
 잘못된 교정(오탐)이나 누락된 오류는 GitHub 이슈로 알려 주세요.
 이슈와 PR에 대한 응답·반영 여부와 시점은 메인테이너의 판단에 따릅니다.
 
-### 기여물의 권리
+<details>
+<summary><b>기여물의 권리</b></summary>
+<br>
 
 이 저장소에 이슈, PR, 규칙 데이터, 코드, 문서 등(이하 "기여물")을 제출하면 기여자는 다음에 동의한 것으로 봅니다.
 
@@ -195,7 +250,11 @@ repos:
 4. 기여물로 인해 제3자와 분쟁이 생기면 그 책임은 기여자에게 있습니다.
 5. 기여물에 대한 보상이나 표기는 요구할 수 없으며, 반영 여부와 방식은 메인테이너가 정합니다.
 
-### 오탐·누락 신고
+</details>
+
+<details>
+<summary><b>오탐·누락 신고</b></summary>
+<br>
 
 이슈에 아래 내용을 적어 주세요.
 
@@ -205,7 +264,11 @@ repos:
 
 개인정보나 민감한 내용이 포함된 문장은 올리지 마세요.
 
-### 규칙 추가
+</details>
+
+<details>
+<summary><b>규칙 추가</b></summary>
+<br>
 
 1. 대부분의 규칙은 `matchum.py`의 사전형 규칙 표에 `(오표기, 교정어[, 옵션])` 한 줄을 넣어 만듭니다.
 2. 오표기가 다른 정상 단어의 일부로 나올 수 있으면 `word_start` 또는 `exceptions` 옵션을 씁니다.
@@ -213,12 +276,18 @@ repos:
 4. 교정 메시지는 직접 작성합니다.
 5. `test_matchum.py`의 `CASES`(교정 케이스)와 `CLEAN`(오탐 방지 케이스)에 예문을 추가합니다.
 
-### 테스트
+</details>
+
+<details>
+<summary><b>테스트</b></summary>
+<br>
 
 ```bash
 pip install pytest
 pytest
 ```
+
+</details>
 
 ### 보안 관련 신고
 
@@ -250,7 +319,9 @@ pytest
 - 경고와 교정이 겹치면 교정을 우선하도록 변경
 - `않되`로 문장이 끝나면 `안 되` 대신 `안 돼`로 교정
 
-### 0.2.0
+<details>
+<summary><b>0.2.0</b></summary>
+<br>
 
 - 규칙 약 230개 → 약 770개로 확대 (활용형·부사·어휘·사이시옷·-율/-률·외래어·어미·띄어쓰기)
 - 표준어 규정(1988년 문교부 고시)의 표준어/비표준어 대응 중 현재도 쓰이는 표기 일부를 반영
@@ -258,7 +329,11 @@ pytest
 - 기존 규칙 오탐 수정 (`전문가만이`, `계속비로서`, `보잘것없다`, `깔때기`, `껄껄`, `구지레하다` 등)
 - 숫자 바로 뒤도 단어 첫머리로 보도록 변경 (`1일부로` 오탐 방지)
 
-### 0.1.1 — 2026-10-14
+</details>
+
+<details>
+<summary><b>0.1.1 — 2026-10-14</b></summary>
+<br>
 
 - 교정 메시지의 조사를 받침에 맞게 표시 (`'며칠'이`, `'안 되'가`)
 - `안 하다` 띄어쓰기 규칙 추가 (안하기로 → 안 하기로)
@@ -266,9 +341,15 @@ pytest
 - 예외 단어가 다른 단어 안에 있을 때 잘못 적용되던 문제 수정 (끝날것 → 끝날 것)
 - PyPI 페이지에 README가 표시되도록 패키지 설정 수정
 
-### 0.1.0 — 2026-10-13
+</details>
+
+<details>
+<summary><b>0.1.0 — 2026-10-13</b></summary>
+<br>
 
 - 첫 공개 버전 (규칙 234개, py-hanspell 호환 계층, 명령줄 도구)
+
+</details>
 
 ## 인용
 
