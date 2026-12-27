@@ -2,11 +2,9 @@
 
 <div align="center">
 
-**로컬에서 동작하는 규칙 기반 한국어 맞춤법 검사 파이썬 라이브러리입니다.**
+**A rule-based Korean spell checker for Python that runs locally.**
 
-matchum is a rule-based, offline Korean spell checker for Python. It is designed to run locally using only the standard library, and includes a compatibility layer for code written against `py-hanspell`. Early (0.x) version; results are for reference only.
-
-만든 사람 [Juwon Seo (서주원)](https://github.com/sjw0328) · [변경 이력](https://github.com/sjw0328/matchum#변경-이력)
+By [Juwon Seo](https://github.com/sjw0328) · [Korean](https://github.com/sjw0328/matchum/blob/main/README.ko.md) · [Changelog](https://github.com/sjw0328/matchum/blob/main/README.MD#changelog)
 
 [![PyPI](https://img.shields.io/pypi/v/matchum?style=flat-square&color=111111)](https://pypi.org/project/matchum/)
 [![Python](https://img.shields.io/pypi/pyversions/matchum?style=flat-square&color=111111)](https://pypi.org/project/matchum/)
@@ -19,55 +17,47 @@ matchum is a rule-based, offline Korean spell checker for Python. It is designed
 
 <table>
 <tr>
-<td width="250" align="center"><h3>약 1,200개</h3>규칙</td>
-<td width="250" align="center"><h3>0개</h3>의존성</td>
-<td width="250" align="center"><h3>오프라인</h3>로컬에서 동작</td>
-<td width="250" align="center"><h3>3.9+</h3>파이썬</td>
+<td width="250" align="center"><h3>About 1,200</h3>rules</td>
+<td width="250" align="center"><h3>0</h3>dependencies</td>
+<td width="250" align="center"><h3>Offline</h3>runs locally</td>
+<td width="250" align="center"><h3>3.9+</h3>Python</td>
 </tr>
 </table>
 
-- 외부 서비스에 접속하지 않는 방식으로 설계되었습니다.
-- 파이썬 표준 라이브러리만 사용합니다.
-- 정상 단어를 잘못 고치는 일(오탐)을 줄이는 것을 우선합니다. 판단이 갈리는 표기는 고치지 않고 경고로만 알리도록 했습니다.
-- 기존 `py-hanspell` 코드를 import 한 줄만 바꿔 옮길 수 있는 호환 계층을 포함합니다.
+- Designed to work without connecting to an external service.
+- Uses only the Python standard library.
+- Puts avoiding wrong corrections of normal words (false positives) first. Spellings that are open to judgement are not corrected, only reported as warnings.
+- Includes a compatibility layer, so existing `py-hanspell` code can move over by changing one import line.
 
-> **개발 초기(0.x) 버전입니다.**
-> 등록된 규칙에 해당하는 표기만 검출하며, 문맥을 이해하지 않습니다.
-> 검출 누락과 잘못된 교정이 있을 수 있으므로, 결과는 참고용으로만 사용하고 최종 판단은 사용자가 직접 하시기 바랍니다.
-> 버전이 올라가면서 API와 규칙이 예고 없이 바뀔 수 있습니다.
+> **This is an early (0.x) version.**
+> It only detects spellings covered by its registered rules and does not understand context.
+> It can miss errors and make wrong corrections, so use the results for reference only and make the final decision yourself.
+> The API and the rules may change between versions without notice.
 
-## 사용 프로젝트 (Used by)
+## Used by
 
 <table>
-  <thead>
-    <tr>
-      <th width="220" align="left">프로젝트</th>
-      <th width="440" align="left">소개</th>
-      <th width="340" align="left">활용 기능</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><a href="https://github.com/hwisu/shift-space"><b>shift&#8209;space</b></a><br><sub>hwisu</sub></td>
-      <td>한글·영어 혼용 문서 검사 도구<br>(파이썬 라이브러리·명령줄)</td>
-      <td>한국어 검사 엔진<br>사용자 규칙 확장<br>받침 판별</td>
-    </tr>
-  </tbody>
+<tr>
+<th width="250" align="left">Project</th>
+<th width="500" align="left">About</th>
+<th width="250" align="left">Features used</th>
+</tr>
+<tr><td><b><a href="https://github.com/hwisu/shift-space">shift-space</a> by hwisu</b></td><td>Checker for mixed Korean and English documents (Python library and command line)</td><td>Korean checking engine, custom rules, final consonant detection</td></tr>
 </table>
 
-<sub>공개 저장소에서 사용이 확인된 프로젝트이며, 제휴나 보증을 뜻하지 않습니다. 등재·삭제 요청: [이슈](https://github.com/sjw0328/matchum/issues)</sub>
+<sub>Projects confirmed to use matchum in a public repository. This does not mean a partnership or endorsement. To add or remove an entry, open an [issue](https://github.com/sjw0328/matchum/issues).</sub>
 
-## 설치
+## Install
 
 ```bash
 pip install matchum
 ```
 
-Python 3.9 이상에서 개발·테스트했습니다.
+Developed and tested on Python 3.9 and later.
 
-## 사용법
+## Usage
 
-### 기본
+### Basics
 
 ```python
 from matchum import check
@@ -81,7 +71,7 @@ for c in r.corrections:
     print(c.original, "→", c.suggestion, "|", c.message)
 ```
 
-고친 문장만 필요하면 `fix`를 씁니다. 한 어절에 오류가 겹친 경우 여러 번 적용합니다.
+Use `fix` when you only need the corrected text. It applies corrections repeatedly when one word has several errors.
 
 ```python
 from matchum import fix
@@ -89,59 +79,59 @@ from matchum import fix
 fix("안됬어요. 할수밖에없었어요.")   # '안됐어요. 할 수밖에 없었어요.'
 ```
 
-`Result`의 주요 속성은 다음과 같습니다.
+Main attributes of `Result`:
 
 <table>
 <tr>
-<th width="300" align="left">속성</th>
-<th width="700" align="left">내용</th>
+<th width="300" align="left">Attribute</th>
+<th width="700" align="left">Contents</th>
 </tr>
-<tr><td><code>original</code></td><td>원문</td></tr>
-<tr><td><code>checked</code></td><td>교정문 (<code>ERROR</code> 수준만 반영, 아래 참고)</td></tr>
-<tr><td><code>corrections</code></td><td><code>Correction</code> 목록 (원문 위치, 원래 표기, 제안, 규칙 ID, 메시지, 수준, 분류)</td></tr>
-<tr><td><code>errors</code></td><td>검출 건수</td></tr>
-<tr><td><code>as_dict()</code></td><td>위 내용을 dict로 반환</td></tr>
+<tr><td><code>original</code></td><td>Original text</td></tr>
+<tr><td><code>checked</code></td><td>Corrected text (<code>ERROR</code> level only, see below)</td></tr>
+<tr><td><code>corrections</code></td><td>List of <code>Correction</code> (position in the original, original spelling, suggestion, rule ID, message, level, category)</td></tr>
+<tr><td><code>errors</code></td><td>Number of detections</td></tr>
+<tr><td><code>as_dict()</code></td><td>Returns the above as a dict</td></tr>
 </table>
 
 <details>
-<summary><b>교정 수준</b></summary>
+<summary><b>Correction levels</b></summary>
 <br>
 
 <table>
 <tr>
-<th width="250" align="left">수준</th>
-<th width="500" align="left">의미</th>
-<th width="250" align="left"><code>checked</code> 반영</th>
+<th width="250" align="left">Level</th>
+<th width="500" align="left">Meaning</th>
+<th width="250" align="left">Applied to <code>checked</code></th>
 </tr>
-<tr><td><code>ERROR</code></td><td>문맥과 관계없이 틀린 표기로 등록된 규칙</td><td>반영</td></tr>
-<tr><td><code>WARNING</code></td><td>문맥에 따라 맞을 수도 있는 표기 (외래어, 이중 피동 등)</td><td><code>check(text, apply_warnings=True)</code>일 때만 반영</td></tr>
+<tr><td><code>ERROR</code></td><td>Rules for spellings that are wrong regardless of context</td><td>Yes</td></tr>
+<tr><td><code>WARNING</code></td><td>Spellings that can be right depending on context (loanwords, double passives, etc.)</td><td>Only with <code>check(text, apply_warnings=True)</code></td></tr>
 </table>
 
 </details>
 
 <details>
-<summary><b>사용자 설정</b></summary>
+<summary><b>Custom settings</b></summary>
 <br>
 
 ```python
 from matchum import Checker, Category, WordRule
 
 checker = Checker(
-    ignore=["됬"],                       # 교정하지 않을 원문 표기
-    words=["쫒아전자"],                   # 사용자 단어 (상호·인명 등). 겹치는 교정을 하지 않음
-    disabled=["spacing.002", "loan"],    # 끌 규칙 ID 또는 묶음 이름 (loan = 외래어 전체)
-    categories=[Category.SPELLING],      # 특정 분류만 검사 (SPELLING / SPACING / STYLE)
+    ignore=["됬"],                       # original spellings to leave alone
+    words=["쫒아전자"],                   # your own words (brands, names); overlapping corrections are skipped
+    disabled=["spacing.002", "loan"],    # rule IDs or group names to turn off (loan = all loanwords)
+    categories=[Category.SPELLING],      # check only some categories (SPELLING / SPACING / STYLE)
 ).add_rule(WordRule("my.001", "어케", "어떻게"))
 
 checker.check("어케 됬어").checked   # '어떻게 됬어'
 ```
 
-주소(URL)·메일·해시태그·멘션·백틱 코드는 기본적으로 검사하지 않습니다. `Checker(skip=None)`이면 모두 검사합니다.
+URLs, email addresses, hashtags, mentions and backtick code are not checked by default. `Checker(skip=None)` checks everything.
 
 </details>
 
 <details>
-<summary><b>py-hanspell 호환 계층</b></summary>
+<summary><b>py-hanspell compatibility layer</b></summary>
 <br>
 
 ```python
@@ -153,27 +143,27 @@ result.checked      # '며칠 뒤에 봐요'
 result.as_dict()
 ```
 
-반환 형식을 비슷하게 맞춘 것이며, 검사 결과는 원래 라이브러리와 다를 수 있습니다.
-`words` 항목의 어절별 상태는 근사값입니다.
+It imitates the return format; the results can differ from the original library.
+The per-word status in `words` is an approximation.
 
 </details>
 
-### 명령줄
+### Command line
 
 ```bash
 matchum "몇일 뒤에 연락할께요"
-matchum -f 원고.txt --json
+matchum -f draft.txt --json
 echo "할수있다" | matchum
 
-matchum -f 원고.txt 공지.md --diff        # 바뀔 내용을 diff로 확인
-matchum -f 원고.txt --fix                 # 파일을 직접 고침 (되돌릴 수 있게 백업 권장)
-matchum -f 원고.txt --errors-only         # 경고는 빼고 보고
-matchum -f 원고.txt --no-spacing --disable loan --ignore 됬 --words 단어.txt
+matchum -f draft.txt notice.md --diff     # show what would change as a diff
+matchum -f draft.txt --fix                # edit the file in place (keep a backup)
+matchum -f draft.txt --errors-only        # leave warnings out
+matchum -f draft.txt --no-spacing --disable loan --ignore 됬 --words words.txt
 ```
 
-`--words` 파일에는 보호할 단어를 한 줄에 하나씩 적습니다 (`#` 뒤는 주석).
+The `--words` file lists one protected word per line (text after `#` is a comment).
 
-검출이 있으면 종료 코드 1, 없으면 0, 파일을 읽거나 쓰지 못하면 2를 반환합니다.
+The exit code is 1 when something is detected, 0 when nothing is, and 2 when a file cannot be read or written.
 
 <details>
 <summary><b>pre-commit</b></summary>
@@ -200,86 +190,88 @@ repos:
 
 </details>
 
-## 규칙 구성 (0.3.0 기준, 규칙 약 1200개)
+## Rules (as of 0.3.0, about 1,200)
 
 <table>
 <tr>
-<th width="300" align="left">분류</th>
-<th width="700" align="left">예시</th>
+<th width="300" align="left">Category</th>
+<th width="700" align="left">Examples</th>
 </tr>
-<tr><td>되/돼·활용형</td><td>됬→됐, 치뤘다→치렀다, 담궜다→담갔다, 서슴치→서슴지</td></tr>
-<tr><td>부사</td><td>곰곰히→곰곰이, 깊숙히→깊숙이, 여지껏→여태껏</td></tr>
-<tr><td>명사·성어</td><td>윗층→위층, 눈꼽→눈곱, 순대국→순댓국, 실업율→실업률</td></tr>
-<tr><td>어미</td><td>할께→할게, 하던지 말던지→하든지 말든지, 책이예요→책이에요</td></tr>
-<tr><td>과거형 받침</td><td>봣다→봤다, 먹엇다→먹었다, 모르겟다→모르겠다</td></tr>
-<tr><td>조사·자격</td><td>책를→책을, 서울으로→서울로, 학생으로써→학생으로서, 하므로써→함으로써</td></tr>
-<tr><td>띄어쓰기</td><td>할수있다→할 수 있다, 너때문에→너 때문에, 하지않다→하지 않다, 두번째→두 번째, 해야한다→해야 한다</td></tr>
-<tr><td>외래어 (WARNING)</td><td>메세지→메시지, 컨텐츠→콘텐츠</td></tr>
-<tr><td>문맥 의존 (WARNING)</td><td>바램, 일부로, 잊혀지다, 뒤쳐지다</td></tr>
+<tr><td>되/돼 and inflected forms</td><td>됬→됐, 치뤘다→치렀다, 담궜다→담갔다, 서슴치→서슴지</td></tr>
+<tr><td>Adverbs</td><td>곰곰히→곰곰이, 깊숙히→깊숙이, 여지껏→여태껏</td></tr>
+<tr><td>Nouns and idioms</td><td>윗층→위층, 눈꼽→눈곱, 순대국→순댓국, 실업율→실업률</td></tr>
+<tr><td>Endings</td><td>할께→할게, 하던지 말던지→하든지 말든지, 책이예요→책이에요</td></tr>
+<tr><td>Past tense final consonants</td><td>봣다→봤다, 먹엇다→먹었다, 모르겟다→모르겠다</td></tr>
+<tr><td>Particles and roles</td><td>책를→책을, 서울으로→서울로, 학생으로써→학생으로서, 하므로써→함으로써</td></tr>
+<tr><td>Spacing</td><td>할수있다→할 수 있다, 너때문에→너 때문에, 하지않다→하지 않다, 두번째→두 번째, 해야한다→해야 한다</td></tr>
+<tr><td>Loanwords (WARNING)</td><td>메세지→메시지, 컨텐츠→콘텐츠</td></tr>
+<tr><td>Context dependent (WARNING)</td><td>바램, 일부로, 잊혀지다, 뒤쳐지다</td></tr>
 </table>
 
-한글 맞춤법에서 붙여 쓰는 것도 허용하는 보조 용언(`먹어보다`, `할만하다` 등)은 오류로 보지 않습니다.
-전체 목록은 `matchum.py`의 규칙 표에서 확인할 수 있습니다.
+Auxiliary verbs that Korean orthography also allows to be written without a space (`먹어보다`, `할만하다`, etc.) are not treated as errors.
+The full list is in the rule tables of `matchum.py`.
 
-### 다루지 못하는 것
+### What it does not cover
 
-- 뜻으로 갈리는 표기 (로서/로써, 맞추다/맞히다, 든지/던지 등)는 앞뒤 말로 구별되는 일부만 다룹니다.
-- 규칙에 등록되지 않은 오류
-- 문장 단위의 문법·어순·문체
+- Spellings that depend on meaning (로서/로써, 맞추다/맞히다, 든지/던지, etc.) are covered only partly, where the neighboring words tell them apart.
+- Errors with no registered rule
+- Sentence-level grammar, word order and style
 
-## 규칙 데이터에 관하여
+## About the rule data
 
-교정 쌍은 현행 한글 맞춤법·표준어 규정·외래어 표기법을 참고해 작성했으며, 교정 메시지는 직접 작성했습니다.
-배포물에는 외부 사전이나 말뭉치가 들어 있지 않습니다. 규칙을 점검할 때는 공개된 사전·말뭉치와 대조했습니다.
-이 라이브러리의 규칙은 공식 기관의 판정이 아니며, 어문 규범이 개정되면 실제 기준과 달라질 수 있습니다.
+The correction pairs were written with reference to the current Korean orthography, the standard language rules and the loanword orthography. The correction messages are original.
+The package does not contain external dictionaries or corpora. Public dictionaries and corpora were used for comparison when reviewing the rules.
+The rules of this library are not rulings of an official body and may differ from the actual standard when the norms are revised.
 
-## 문제 신고·기여
+## Reporting problems and contributing
 
-잘못된 교정(오탐)이나 누락된 오류는 GitHub 이슈로 알려 주세요.
-이슈와 PR에 대한 응답·반영 여부와 시점은 메인테이너의 판단에 따릅니다.
+Please report wrong corrections (false positives) and missed errors as GitHub issues.
+Whether and when issues and pull requests are answered or accepted is up to the maintainer.
 
 <details>
-<summary><b>기여물의 권리</b></summary>
+<summary><b>Rights in contributions</b></summary>
 <br>
 
-이 저장소에 이슈, PR, 규칙 데이터, 코드, 문서 등(이하 "기여물")을 제출하면 기여자는 다음에 동의한 것으로 봅니다.
+By submitting an issue, pull request, rule data, code, documentation or similar ("contribution") to this repository, the contributor is deemed to agree to the following.
 
-1. 기여물은 이 프로젝트의 MIT License로 배포되며, 메인테이너는 이를 수정·재배포·재라이선스할 수 있습니다.
-2. 기여자는 기여물을 제출할 권리를 가지고 있으며, 제3자의 저작권·특허·영업비밀 등을 침해하지 않습니다.
-3. 다른 사전, 맞춤법 검사기, 웹사이트, 서적 등의 해설문·예문·데이터를 복사해 제출하지 않습니다.
-4. 기여물로 인해 제3자와 분쟁이 생기면 그 책임은 기여자에게 있습니다.
-5. 기여물에 대한 보상이나 표기는 요구할 수 없으며, 반영 여부와 방식은 메인테이너가 정합니다.
+1. The contribution is distributed under this project's MIT License, and the maintainer may modify, redistribute and relicense it.
+2. The contributor has the right to submit the contribution, and it does not infringe the copyrights, patents, trade secrets or other rights of third parties.
+3. The contributor does not submit explanations, example sentences or data copied from other dictionaries, spell checkers, websites, books or similar.
+4. If a dispute with a third party arises from a contribution, the contributor is responsible for it.
+5. The contributor may not demand payment or attribution for a contribution. The maintainer decides whether and how it is used.
+
+The Korean text is in [README.ko.md](https://github.com/sjw0328/matchum/blob/main/README.ko.md).
 
 </details>
 
 <details>
-<summary><b>오탐·누락 신고</b></summary>
+<summary><b>Reporting a false positive or a missed error</b></summary>
 <br>
 
-이슈에 아래 내용을 적어 주세요.
+Please include in the issue:
 
-- 입력 문장
-- 실제 결과 (`matchum --json "문장"` 출력)
-- 기대 결과와 근거
+- The input sentence
+- The actual result (output of `matchum --json "sentence"`)
+- The expected result and the reason
 
-개인정보나 민감한 내용이 포함된 문장은 올리지 마세요.
+Do not post sentences that contain personal or sensitive information.
 
 </details>
 
 <details>
-<summary><b>규칙 추가</b></summary>
+<summary><b>Adding rules</b></summary>
 <br>
 
-1. 대부분의 규칙은 `matchum.py`의 사전형 규칙 표에 `(오표기, 교정어[, 옵션])` 한 줄을 넣어 만듭니다.
-2. 오표기가 다른 정상 단어의 일부로 나올 수 있으면 `word_start` 또는 `exceptions` 옵션을 씁니다.
-3. 문맥에 따라 맞을 수도 있는 표기는 `_CONTEXT` 표(WARNING)에 넣습니다.
-4. 교정 메시지는 직접 작성합니다.
-5. `test_matchum.py`의 `CASES`(교정 케이스)와 `CLEAN`(오탐 방지 케이스)에 예문을 추가합니다.
+1. Most rules are one line, `(wrong spelling, correction[, options])`, in the dictionary-style rule tables of `matchum.py`.
+2. If the wrong spelling can appear as part of another normal word, use the `word_start` or `exceptions` option.
+3. Put spellings that can be right depending on context in the `_CONTEXT` table (WARNING).
+4. Write the correction message yourself.
+5. Add examples to `CASES` (corrections) and `CLEAN` (false positive guards) in `test_matchum.py`.
 
 </details>
 
 <details>
-<summary><b>테스트</b></summary>
+<summary><b>Tests</b></summary>
 <br>
 
 ```bash
@@ -289,84 +281,85 @@ pytest
 
 </details>
 
-### 보안 관련 신고
+### Security reports
 
-보안상 문제로 판단되는 사항은 공개 이슈 대신 seodes105@gmail.com 으로 알려 주세요.
+For anything that looks like a security problem, please use the contact in [SECURITY.md](https://github.com/sjw0328/matchum/blob/main/SECURITY.md) instead of a public issue.
 
-- 이 프로젝트는 개인이 비영리로 관리합니다.
-- 응답 여부, 응답 시점, 수정 여부와 시점은 메인테이너의 판단에 따르며, 정해진 처리 기한은 두지 않습니다.
-- 수정 사항은 최신 버전에만 반영될 수 있습니다.
+- This project is maintained by one person on a non-profit basis.
+- Whether and when reports are answered or fixed is up to the maintainer. There is no fixed handling period.
+- Fixes may be made only in the latest version.
 
-이 소프트웨어는 MIT License에 따라 "있는 그대로(AS IS)" 제공됩니다.
+This software is provided "AS IS" under the MIT License.
 
-## 관련 없음 고지
+## No affiliation
 
-이 프로젝트는 국립국어원, 네이버, `py-hanspell` 프로젝트와 관련이 없으며, 이들로부터 승인이나 지원을 받지 않았습니다.
-언급된 이름은 각 소유자의 것입니다.
+This project is not affiliated with the National Institute of Korean Language, NAVER or the `py-hanspell` project, and has not been approved or supported by them.
+The names mentioned belong to their respective owners.
 
-## 변경 이력
+<a name="변경-이력"></a>
+
+## Changelog
 
 ### 0.3.0
 
-- **오탐 수정**: `분들께→분들게`, `유통채널→유통째널`, `방역활동→방역할동`, `말께→말게`, `실수도→실 수도`, `묻지마→묻지 마`, `나카지마→나카지 마` 등 정상 표기를 고치던 문제
-- 오표기가 두 단어의 이음매에 걸친 경우 교정하지 않도록 단어 경계 검사 추가
-- `꼽슬꼽슬`, `혼꾸멍나다` 등 사전에 오른 말을 고치던 규칙 삭제, `감기가 낳지` 등 잘못된 활용으로 고치던 규칙 수정
-- 규칙 추가: 과거형 받침(`봣다`), 조사(`책를`), 로서/로써, `-이었-/-이에요`, `-려고`, `-어야 하다`, `-게 되다`, 의존명사·단위 띄어쓰기, 사이시옷 등
-- `fix()`, `Checker(words=, skip=)`, 묶음 단위 `disabled` 추가
-- 명령줄: 여러 파일, `--fix`, `--diff`, `--github`, `--errors-only`, `--no-spacing`, `--ignore`, `--disable`, `--words`
-- pre-commit 훅 추가
-- 자모가 분리된 글(NFD, macOS 등) 지원, 검사 속도 개선
-- 경고와 교정이 겹치면 교정을 우선하도록 변경
-- `않되`로 문장이 끝나면 `안 되` 대신 `안 돼`로 교정
+- **False positives fixed**: normal spellings were being changed, such as `분들께→분들게`, `유통채널→유통째널`, `방역활동→방역할동`, `말께→말게`, `실수도→실 수도`, `묻지마→묻지 마`, `나카지마→나카지 마`
+- Added a word boundary check, so a wrong spelling that spans the joint of two words is not corrected
+- Removed rules that changed dictionary words such as `꼽슬꼽슬` and `혼꾸멍나다`; fixed rules that corrected to a wrong form, such as `감기가 낳지`
+- New rules: past tense final consonants (`봣다`), particles (`책를`), 로서/로써, `-이었-/-이에요`, `-려고`, `-어야 하다`, `-게 되다`, spacing of dependent nouns and units, 사이시옷, and more
+- Added `fix()`, `Checker(words=, skip=)` and group names for `disabled`
+- Command line: several files, `--fix`, `--diff`, `--github`, `--errors-only`, `--no-spacing`, `--ignore`, `--disable`, `--words`
+- Added a pre-commit hook
+- Support for text with decomposed letters (NFD, for example from macOS), faster checking
+- When a warning and a correction overlap, the correction now takes priority
+- A sentence ending in `않되` is now corrected to `안 돼` instead of `안 되`
 
 <details>
 <summary><b>0.2.0</b></summary>
 <br>
 
-- 규칙 약 230개 → 약 770개로 확대 (활용형·부사·어휘·사이시옷·-율/-률·외래어·어미·띄어쓰기)
-- 표준어 규정(1988년 문교부 고시)의 표준어/비표준어 대응 중 현재도 쓰이는 표기 일부를 반영
-- 띄어쓰기 규칙 추가: `때문`, `-ㄹ 수밖에`, `것 같다`, `-지 않다`, `-고 싶다/있다`, 조사 붙여 쓰기 등
-- 기존 규칙 오탐 수정 (`전문가만이`, `계속비로서`, `보잘것없다`, `깔때기`, `껄껄`, `구지레하다` 등)
-- 숫자 바로 뒤도 단어 첫머리로 보도록 변경 (`1일부로` 오탐 방지)
+- Rules expanded from about 230 to about 770 (inflected forms, adverbs, vocabulary, 사이시옷, -율/-률, loanwords, endings, spacing)
+- Included some of the standard/non-standard pairs still in use from the 1988 standard language rules (Ministry of Education notice)
+- New spacing rules: `때문`, `-ㄹ 수밖에`, `것 같다`, `-지 않다`, `-고 싶다/있다`, attaching particles, and more
+- Fixed false positives in existing rules (`전문가만이`, `계속비로서`, `보잘것없다`, `깔때기`, `껄껄`, `구지레하다`, etc.)
+- The position right after a digit now counts as the start of a word (prevents a false positive on `1일부로`)
 
 </details>
 
 <details>
-<summary><b>0.1.1 — 2026-10-14</b></summary>
+<summary><b>0.1.1 (2026-10-14)</b></summary>
 <br>
 
-- 교정 메시지의 조사를 받침에 맞게 표시 (`'며칠'이`, `'안 되'가`)
-- `안 하다` 띄어쓰기 규칙 추가 (안하기로 → 안 하기로)
-- `-ㄹ께라고` 형태 검출 (연락할께라고 → 연락할게라고)
-- 예외 단어가 다른 단어 안에 있을 때 잘못 적용되던 문제 수정 (끝날것 → 끝날 것)
-- PyPI 페이지에 README가 표시되도록 패키지 설정 수정
+- Particles in correction messages now match the final consonant (`'며칠'이`, `'안 되'가`)
+- Added a spacing rule for `안 하다` (안하기로 → 안 하기로)
+- Detects the form `-ㄹ께라고` (연락할께라고 → 연락할게라고)
+- Fixed exception words being applied wrongly inside other words (끝날것 → 끝날 것)
+- Fixed package settings so the README shows on the PyPI page
 
 </details>
 
 <details>
-<summary><b>0.1.0 — 2026-10-13</b></summary>
+<summary><b>0.1.0 (2026-10-13)</b></summary>
 <br>
 
-- 첫 공개 버전 (규칙 234개, py-hanspell 호환 계층, 명령줄 도구)
+- First public version (234 rules, py-hanspell compatibility layer, command line tool)
 
 </details>
 
-## 인용
+## Citation
 
-Zenodo에 보관되어 있습니다. 인용 정보는 저장소의 `CITATION.cff`(GitHub 오른쪽의 "Cite this repository")를 참고하십시오.
+Archived on Zenodo. See `CITATION.cff` in the repository ("Cite this repository" on the right side of GitHub).
 
-- 모든 버전 DOI: [10.5281/zenodo.23531936](https://doi.org/10.5281/zenodo.23531936)
-- 0.1.3 DOI: [10.5281/zenodo.23531937](https://doi.org/10.5281/zenodo.23531937)
+- DOI for all versions: [10.5281/zenodo.23531936](https://doi.org/10.5281/zenodo.23531936)
+- DOI for 0.1.3: [10.5281/zenodo.23531937](https://doi.org/10.5281/zenodo.23531937)
 
-## 라이선스
+## License
 
-MIT License (저장소의 LICENSE 파일 참고)
+MIT License (see the LICENSE file in the repository)
 
-이 소프트웨어는 "있는 그대로(AS IS)" 제공되며, 상품성·특정 목적 적합성·비침해를 포함한 어떠한 명시적·묵시적 보증도 하지 않습니다.
-이 소프트웨어의 사용 또는 사용 불능으로 발생하는 손해나 분쟁에 대해 저작자와 기여자는 책임을 지지 않습니다.
-검사 결과를 문서 제출, 출판, 시험, 법적·공식 문서 등에 사용할 경우 그 결과에 대한 책임은 사용자에게 있습니다.
+This software is provided "AS IS", without any express or implied warranty, including merchantability, fitness for a particular purpose and non-infringement.
+The author and contributors are not liable for damages or disputes arising from the use of or inability to use this software.
+If you use the results for document submission, publishing, exams, legal or official documents or similar, you are responsible for the outcome.
 
-## 만든 사람
+## Author
 
-서주원 (Juwon Seo, OMEGA SYSTEMS) · [GitHub @sjw0328](https://github.com/sjw0328) · <https://pinnn.me/@seodes105>
-라이선스 문의: seodes105@gmail.com
+Juwon Seo (OMEGA SYSTEMS) · [GitHub @sjw0328](https://github.com/sjw0328) · <https://pinnn.me/@seodes105>
