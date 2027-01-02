@@ -14,6 +14,7 @@ matchum is a rule-based, offline Korean spell checker for Python. It is designed
 [![License: MIT](https://img.shields.io/badge/License-MIT-111111?style=flat-square)](https://github.com/sjw0328/matchum/blob/main/LICENSE)
 [![OpenSSF Baseline](https://www.bestpractices.dev/projects/15483/baseline)](https://www.bestpractices.dev/en/projects/15483/baseline-1)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23531936-111111?style=flat-square)](https://doi.org/10.5281/zenodo.23531936)
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/sjw0328/matchum)
 
 </div>
 
