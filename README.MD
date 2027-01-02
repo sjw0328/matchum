@@ -17,7 +17,7 @@ By [Juwon Seo](https://github.com/sjw0328) · [Korean](https://github.com/sjw032
 
 <table>
 <tr>
-<td width="250" align="center"><h3>About 1,200</h3>rules</td>
+<td width="250" align="center"><h3>About 2,500</h3>rules</td>
 <td width="250" align="center"><h3>0</h3>dependencies</td>
 <td width="250" align="center"><h3>Offline</h3>runs locally</td>
 <td width="250" align="center"><h3>3.9+</h3>Python</td>
@@ -172,7 +172,7 @@ The exit code is 1 when something is detected, 0 when nothing is, and 2 when a f
 ```yaml
 repos:
   - repo: https://github.com/sjw0328/matchum
-    rev: v0.3.0
+    rev: v0.4.0
     hooks:
       - id: matchum
 ```
@@ -190,7 +190,7 @@ repos:
 
 </details>
 
-## Rules (as of 0.3.0, about 1,200)
+## Rules (as of 0.4.0, about 2,500)
 
 <table>
 <tr>
@@ -299,6 +299,14 @@ The names mentioned belong to their respective owners.
 <a name="변경-이력"></a>
 
 ## Changelog
+
+### 0.4.0
+
+- Rules expanded from about 1,200 to about 2,500 (inflected forms, adverbs, vocabulary, 사이시옷, idioms, loanwords, endings, spacing)
+- New ending rules: `-이어도/-이어야`, `-더라고`, `돼도`, `잔치를 벌이다`, `마음을 졸이다`, `화를 삭이다`, and more
+- New spacing rules: `-ㄹ수록`, `-ㄹ지`, `-ㄴ 지 3년`, `-는 데에`, `몇 년`, `수십 명`, `그때·이곳`, `마음속`, attaching `까지·마다`, `너무 좋다`, and more
+- Candidates that overlapped with normal spellings such as `확고히`, `세무서와` and `머무릅니다` were removed or given exceptions after comparison with public corpora and a dictionary word list
+- Added a test that the correction of a word rule is not changed again by another rule
 
 ### 0.3.0
 

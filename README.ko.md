@@ -19,7 +19,7 @@ matchum is a rule-based, offline Korean spell checker for Python. It is designed
 
 <table>
 <tr>
-<td width="250" align="center"><h3>약 1,200개</h3>규칙</td>
+<td width="250" align="center"><h3>약 2,500개</h3>규칙</td>
 <td width="250" align="center"><h3>0개</h3>의존성</td>
 <td width="250" align="center"><h3>오프라인</h3>로컬에서 동작</td>
 <td width="250" align="center"><h3>3.9+</h3>파이썬</td>
@@ -182,7 +182,7 @@ matchum -f 원고.txt --no-spacing --disable loan --ignore 됬 --words 단어.tx
 ```yaml
 repos:
   - repo: https://github.com/sjw0328/matchum
-    rev: v0.3.0
+    rev: v0.4.0
     hooks:
       - id: matchum
 ```
@@ -200,7 +200,7 @@ repos:
 
 </details>
 
-## 규칙 구성 (0.3.0 기준, 규칙 약 1200개)
+## 규칙 구성 (0.4.0 기준, 규칙 약 2500개)
 
 <table>
 <tr>
@@ -305,6 +305,14 @@ pytest
 언급된 이름은 각 소유자의 것입니다.
 
 ## 변경 이력
+
+### 0.4.0
+
+- 규칙 약 1,200개 → 약 2,500개로 확대 (활용형·부사·어휘·사이시옷·관용구·외래어·어미·띄어쓰기)
+- 어미 규칙 추가: `-이어도/-이어야`, `-더라고`, `돼도`, `잔치를 벌이다`, `마음을 졸이다`, `화를 삭이다` 등
+- 띄어쓰기 규칙 추가: `-ㄹ수록`, `-ㄹ지`, `-ㄴ 지 3년`, `-는 데에`, `몇 년`, `수십 명`, `그때·이곳`, `마음속`, `까지·마다` 붙여 쓰기, `너무 좋다` 등
+- 공개 말뭉치와 사전 단어 목록에 대조해 `확고히`, `세무서와`, `머무릅니다` 등 정상 표기와 겹치는 후보를 빼거나 예외 처리
+- 사전형 규칙의 교정어가 다른 규칙으로 다시 바뀌지 않는지 확인하는 테스트 추가
 
 ### 0.3.0
 
